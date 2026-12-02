@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Get in touch with Brytom Armans Mello — Systems Developer in Midrand, Gauteng. Phone, email and location.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>">
+<title>Contact | Brytom Mello</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <p class="hero-tag">Contact</p>
+    <h1>GET IN TOUCH</h1>
+    <p class="subtitle">Systems Developer | Midrand, Gauteng</p>
+
+    <nav class="actions">
+      <a href="index.html" class="btn btn-primary">Home</a>
+      <a href="about.html" class="btn">About</a>
+      <a href="contact.html" class="btn">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card reveal">
+    <h2>Reach me directly</h2>
+    <ul class="contact-list">
+      <li>📞 <a href="tel:+27730917868">073 091 7868</a> / <a href="tel:+27786841925">078 684 1925</a></li>
+      <li>📧 <a href="mailto:mellochas3@gmail.com">mellochas3@gmail.com</a></li>
+      <li>📍 Midrand, 1685 — Kaalfontein, Gauteng</li>
+    </ul>
+    <p style="margin-top:16px;">Whether it's a project, a study opportunity, or a chat about systems development, my inbox is always open.</p>
+  </section>
+
+  <section class="card reveal">
+    <h2>Send an email</h2>
+    <p>Click below to compose an email — it opens in your mail app with a subject ready to go.</p>
+    <a class="btn btn-primary" href="mailto:mellochas3@gmail.com?subject=Hello%20from%20your%20website">✉️ Send me an email</a>
+  </section>
+
+  <section class="card reveal">
+    <h2>Download my CV</h2>
+    <p>Need my full details for an opportunity? Download my CV — it includes my education, skills, and contact information.</p>
+    <a class="btn btn-outline" href="UPDATED_CV.docx" target="_blank" rel="noopener">⬇️ Download CV (.docx)</a>
+  </section>
+</main>
+
+<footer class="container footer">
+  <p>© <span id="year"></span> Brytom Armans Mello · Systems Developer</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const reveal = () => {
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('show'), 80 * i);
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('show'));
+    });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  } else {
+    reveal();
+  }
+</script>
+</body>
+</html>
