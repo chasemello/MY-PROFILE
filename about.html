@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="About Brytom Armans Mello — Systems Development student and web systems enthusiast from Midrand, Gauteng.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>">
+<title>About | Brytom Mello</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <p class="hero-tag">About</p>
+    <h1>BRYTOM ARMANS MELLO</h1>
+    <p class="subtitle">Systems Developer | Midrand, Gauteng</p>
+
+    <nav class="actions">
+      <a href="index.html" class="btn btn-primary">Home</a>
+      <a href="about.html" class="btn">About</a>
+      <a href="contact.html" class="btn">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card reveal">
+    <h2>Who I am</h2>
+    <p>I am a Systems Development NQF Level 4 student based in Kaalfontein, Midrand. I'm passionate about building clean, modern web systems and growing as a professional Systems Developer.</p>
+    <p>I enjoy taking an idea from scratch and shaping it into a working, well-designed web page — from the structure and styling right through to the logic that makes it interactive.</p>
+  </section>
+
+  <section class="card reveal">
+    <h2>My Journey</h2>
+    <p><strong>David Makhubo Secondary School</strong> — Grade 12 (2019)</p>
+    <p>Subjects: English FAL, Sepedi HL, Geography, Tourism, Mathematical Literacy, History, LO</p>
+    <p><strong>Current:</strong> Systems Development NQF Level 4, where I am building a solid foundation in software development, web technologies, and databases.</p>
+  </section>
+
+  <section class="card reveal">
+    <h2>Skills</h2>
+    <ul class="skill-list">
+      <li>HTML, CSS, JavaScript</li>
+      <li>C# &amp; SQL Database</li>
+      <li>Git &amp; GitHub</li>
+      <li>Languages: Sepedi (Home), English, IsiZulu</li>
+    </ul>
+  </section>
+
+  <section class="card reveal">
+    <h2>What I value</h2>
+    <p>Clean, readable code and a tidy, modern look. I like systems that are easy to understand, easy to maintain, and built to work well on any device.</p>
+    <p>I am always learning — exploring new tools, sharpening the fundamentals, and taking on new challenges as I grow into the profession.</p>
+  </section>
+</main>
+
+<footer class="container footer">
+  <p>© <span id="year"></span> Brytom Armans Mello · Systems Developer</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const reveal = () => {
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('show'), 80 * i);
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('show'));
+    });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  } else {
+    reveal();
+  }
+</script>
+</body>
+</html>
