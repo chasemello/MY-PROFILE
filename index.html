@@ -3,47 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Brytom Armans Mello — Systems Developer based in Midrand, Gauteng. HTML, CSS, JavaScript, C# and SQL.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>">
 <title>Brytom Mello | Systems Developer</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-  <h1>BRYTOM ARMANS MELLO</h1>
-  <p class="subtitle">Systems Developer | Midrand, Gauteng</p>
-  <p style="text-align:center; opacity:0.8;">Sepedi • English • IsiZulu</p>
-  
-  <div style="text-align:center; margin:20px;">
-    <a href="about.html" class="btn">About</a>
-    <a href="contact.html" class="btn">Contact</a>
-    <a href="UPDATED_CV.docx" class="btn" target="_blank">Download CV</a>
-  </div>
+<header class="hero">
+  <div class="container">
+    <p class="hero-tag">Systems Developer</p>
+    <h1>BRYTOM ARMANS MELLO</h1>
+    <p class="subtitle">Systems Developer | Midrand, Gauteng</p>
+    <p class="languages">Sepedi • English • IsiZulu</p>
 
-  <div class="card">
+    <nav class="actions">
+      <a href="about.html" class="btn btn-primary">About</a>
+      <a href="contact.html" class="btn">Contact</a>
+      <a href="UPDATED_CV.docx" class="btn btn-outline" target="_blank" rel="noopener">Download CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card reveal">
     <h2>Welcome</h2>
     <p>Systems Development NQF Level 4 student based in Kaalfontein, Midrand. Passionate about building clean, modern web systems and growing as a professional Systems Developer.</p>
-  </div>
+  </section>
 
-  <div class="card">
+  <section class="card reveal">
     <h2>Education</h2>
-    <p><strong>David Makhubo Secondary School</strong> - Grade 12 (2019)</p>
+    <p><strong>David Makhubo Secondary School</strong> — Grade 12 (2019)</p>
     <p>Subjects: English FAL, Sepedi HL, Geography, Tourism, Mathematical Literacy, History, LO</p>
     <p><strong>Current:</strong> Systems Development NQF Level 4</p>
-  </div>
+  </section>
 
-  <div class="card">
+  <section class="card reveal">
     <h2>Skills</h2>
-    <p>✓ HTML, CSS, JavaScript</p>
-    <p>✓ C# & SQL Database</p>
-    <p>✓ Git & GitHub</p>
-    <p>✓ Languages: Sepedi (Home), English, IsiZulu</p>
-  </div>
+    <ul class="skill-list">
+      <li>HTML, CSS, JavaScript</li>
+      <li>C# &amp; SQL Database</li>
+      <li>Git &amp; GitHub</li>
+      <li>Languages: Sepedi (Home), English, IsiZulu</li>
+    </ul>
+  </section>
 
-  <div class="card">
+  <section class="card reveal">
     <h2>Contact</h2>
-    <p>📞 073 091 7868 / 078 684 1925</p>
-    <p>📧 mellochas3@gmail.com</p>
-    <p>📍 Midrand, 1685</p>
-  </div>
-</div>
+    <ul class="contact-list">
+      <li>📞 073 091 7868 / 078 684 1925</li>
+      <li>📧 <a href="mailto:mellochas3@gmail.com">mellochas3@gmail.com</a></li>
+      <li>📍 Midrand, 1685</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="container footer">
+  <p>© <span id="year"></span> Brytom Armans Mello · Systems Developer</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal cards smoothly on load and when scrolled into view.
+  const reveal = () => {
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('show'), 80 * i);
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('show'));
+    });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  } else {
+    reveal();
+  }
+</script>
 </body>
 </html>
